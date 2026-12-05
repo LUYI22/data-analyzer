@@ -20,12 +20,7 @@ The script writes these files to `output/`:
 ## Requirements
 
 - Python 3
-- NumPy
-- pandas
-- Matplotlib
-- requests
-- SciPy
-- scikit-learn
+- Pinned Python package versions listed in `requirements.txt`
 
 An existing virtual environment is included at `.venv/`.
 
@@ -36,7 +31,7 @@ From the repository root:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install numpy pandas matplotlib requests scipy scikit-learn
+python -m pip install -r requirements.txt
 ```
 
 If `.venv/` already exists, activate it and skip installation unless a package is missing:

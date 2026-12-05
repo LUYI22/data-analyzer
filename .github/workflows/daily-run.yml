@@ -50,7 +50,7 @@ jobs:
 
       - name: Install packages
         if: steps.gate.outputs.skip != 'true'
-        run: python -m pip install numpy pandas matplotlib requests scipy scikit-learn
+        run: python -m pip install -r requirements.txt
 
       - name: Run analysis on today's closing prices
         if: steps.gate.outputs.skip != 'true'

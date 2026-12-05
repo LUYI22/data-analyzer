@@ -235,7 +235,7 @@ def save_forecast_history(
         "actual_return_pct": actual_pct,
         "actual_direction": "rise" if actual_pct is not None and actual_pct > 0
                            else "fall" if actual_pct is not None else "pending",
-        "direction_correct": "pending" if actual_pct is None
+        "direction_correct": pd.NA if actual_pct is None
                              else actual_pct * forecast_pct > 0,
         "prior_close": prior_close,
         "target_close": target_close,
@@ -257,6 +257,30 @@ def save_forecast_history(
 
     if "forecast_for_date" not in history.columns:
         history["forecast_for_date"] = pd.NA
+    if "direction_correct" not in history.columns:
+        history["direction_correct"] = pd.Series(
+            pd.NA, index=history.index, dtype="boolean"
+        )
+    else:
+        def normalize_direction_correct(value: object) -> object:
+            if pd.isna(value):
+                return pd.NA
+            if isinstance(value, str):
+                normalized = value.strip().lower()
+                if normalized in ("", "pending"):
+                    return pd.NA
+                if normalized in ("true", "false"):
+                    return normalized == "true"
+            elif isinstance(value, (bool, np.bool_)):
+                return bool(value)
+            raise ValueError(f"Unexpected direction_correct value: {value!r}")
+
+        history["direction_correct"] = pd.Series(
+            [normalize_direction_correct(value)
+             for value in history["direction_correct"]],
+            index=history.index,
+            dtype="boolean",
+        )
     for i, recorded in history.iterrows():
         target_text = recorded["forecast_for_date"]
         if pd.isna(target_text):
