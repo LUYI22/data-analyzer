@@ -1,6 +1,8 @@
 # Market Data Analysis
 
-This Python project downloads recent daily stock prices for 10 large-cap stocks and compares them with the SPY S&P 500 proxy. It calculates correlations, betas, annualized volatility, and walk-forward ridge-regression predictions for the next-day SPY return.
+This Python project downloads recent daily stock prices for 10 large-cap stocks and compares them with the SPY S&P 500 proxy. It calculates correlations, betas, and annualized volatility over the last 100 trading days, and forecasts the next-day SPY return.
+
+The headline forecast (`drift_shrunk_mean`) is SPY's average daily return, pulled toward a long-run drift of about 7% a year. A ridge regression on the day's returns of all the symbols runs alongside it as a challenger, and both are scored against two simple benchmarks: the plain average and always predicting 0%. The forecast models train on every bar saved in `output/cache/`, so their history grows by one day with each run (capped at about three years).
 
 > The forecast is a pipeline sanity check, not an investment or trading signal.
 
@@ -10,8 +12,9 @@ The script writes these files to `output/`:
 
 - `summary.csv` - correlation, beta, R-squared, volatility, and return metrics
 - `correlation_matrix.csv` - correlations among all symbols
-- `predictions.csv` - walk-forward predicted and actual SPY returns
-- `forecast_history.csv` - dated model forecasts and scoring metrics from each run
+- `predictions.csv` - walk-forward forecasts from every model and the actual SPY returns
+- `model_comparison.csv` - out-of-sample error and direction accuracy for each model, best first
+- `forecast_history.csv` - dated forecasts (headline and ridge challenger) and scoring metrics from each run; rows written before the headline model was added have `forecast_model` = `ridge`
 - `correlation_heatmap.png` - correlation heatmap
 - `beta_vs_spy.png` - stock beta and correlation chart
 - `prediction_vs_actual.png` - out-of-sample prediction chart

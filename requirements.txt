@@ -4,3 +4,4 @@ matplotlib==3.10.6
 requests==2.32.5
 scipy==1.16.3
 scikit-learn==1.7.2
+holidays>=0.40
